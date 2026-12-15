@@ -364,12 +364,19 @@ asQWORD CallSystemFunctionNative(asCContext *context, asCScriptFunction *descr, 
 			else
 #endif
 			{
-				memcpy(&argsArray[numArgs], (void*)(args+argsPos), parmDWords * 4);
+				// (FOnline Patch) only the value's own bytes: a script stack DWORD keeps stale bytes above a bool,
+				// and a callee is entitled to treat a bool register as 0 or 1 and fold arithmetic on it
+				argsArray[numArgs] = 0;
+				memcpy(&argsArray[numArgs], (void*)(args+argsPos), parmDWords == 1 ? parmType.GetSizeInMemoryBytes() : parmDWords * 4);
 				numArgs += parmQWords;
 			}
 
 			argsPos += parmDWords;
 		}
+
+		// (FOnline Patch) even argument slots: every argument occupies an even number of DWORDs on the VM
+		// stack (see asCDataType::GetArgSlotSizeOnStackDWords), so round the position up past the slot padding.
+		argsPos = (argsPos + 1) & ~asUINT(1);
 	}
 #if defined(AS_IPHONE) || defined(AS_MAC)
 	PadAppleStack(stackArgs, numStackArgs, stackDispositionBytes, sizeof(asQWORD));

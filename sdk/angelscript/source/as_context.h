@@ -147,6 +147,8 @@ public:
 	// Internal public functions
 	asCContext(asCScriptEngine *engine, bool holdRef);
 	virtual ~asCContext();
+	void (*BeginScriptCall)(asIScriptContext *ctx, asIScriptFunction *func); // (FOnline Patch)
+	void (*EndScriptCall)(asIScriptContext *ctx); // (FOnline Patch)
 	asCScriptFunction *GetRealFunc(asCScriptFunction * m_currentFunction, void ** objType);
 	int DeserializeProgramPointer(int programPointer, asCScriptFunction * currentFunction, void * object, asDWORD *& p, asCScriptFunction *& realFunc);
 

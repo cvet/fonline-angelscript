@@ -170,12 +170,12 @@ if(MSVC)
 endif()
 
 if(NOT BUILD_FRAMEWORK)
-    set(ANGELSCRIPT_LIBRARY_NAME angelscript)
+    option(ANGELSCRIPT_LIBRARY_NAME "Library target name" angelscript) #! (FOnline Patch) 
 else()
-    set(ANGELSCRIPT_LIBRARY_NAME Angelscript) # OS X frameworks should have capitalized name
+    option(ANGELSCRIPT_LIBRARY_NAME "Library target name" Angelscript) #! (FOnline Patch) OS X frameworks should have capitalized name
     set(BUILD_SHARED_LIBS TRUE)
 endif()
-set(ANGELSCRIPT_LIBRARY_NAME ${ANGELSCRIPT_LIBRARY_NAME} CACHE STRING "" FORCE)
+#! (FOnline Patch) set(ANGELSCRIPT_LIBRARY_NAME ${ANGELSCRIPT_LIBRARY_NAME} CACHE STRING "" FORCE)
 
 add_library(${ANGELSCRIPT_LIBRARY_NAME} ${ANGELSCRIPT_SOURCE} ${ANGELSCRIPT_HEADERS})
 
