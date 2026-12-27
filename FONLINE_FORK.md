@@ -41,7 +41,8 @@ All changes are in `sdk/angelscript/`; most regions carry a `(FOnline Patch)` co
 5. **Fixes that also apply to upstream** (to be offered upstream separately, kept here until merged):
    type id re-read after taking the exclusive lock, init-list heap overflow for value types under
    4 bytes, garbage in the upper bytes of `bool` arguments, `SubString` clamping, null `memcpy`/`memset`
-   of size zero, `asCAtomic` assertions, shutdown GC drain, `ANGELSCRIPT_LIBRARY_NAME` handling in CMake.
+   of size zero, `asCAtomic` assertions, shutdown GC drain, `ANGELSCRIPT_LIBRARY_NAME` handling in CMake,
+   and a missing assembler now stops the CMake configuration (`FATAL_ERROR` instead of `FATAL ERROR`).
 
 The FOnline engine consumes this fork as a trimmed vendored copy (`ThirdParty/AngelScript/` of the
 engine repository, without `add_on`, `docs`, `samples` and `tests`). The script preprocessor and the
